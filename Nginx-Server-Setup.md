@@ -1,8 +1,6 @@
-# Web server
+<div dir="rtl">
 
 مواردی که به ترتیب در مورد آنها صحبت خواهیم کرد:
-
-<div dir="rtl">
 
 - آپدیت اولیه و تغییر رمزعبور
 - نصب nginx
@@ -18,21 +16,29 @@
 در ابتدای امر که سرور رو تحویل گرفتیم و پسورد سرور را (هم یوزر روت و هم یوزر ubuntu) عوض کردیم، بهتره که یک upgarde انجام بشه تا نرم افزارهایی که روی سیستم نصب شدند، به جدیدترین (و پایدارترین) نسخه خودشون آپگرید بشن.
 برای انجام اینکار، بعد از گرفتن مشخصات سرور و ssh زدن به اون، دستورات زیر رو بزنید:
 
-</div>
-
 تغییر پسورد با دستور زیر انجام میشود:
+
+</div>
 
 `passwd`
 
+<div dir="rtl">
+
 که پسورد یوزر شما را عوض میکند.
 پسورد یوزر روت هم باید تغییر کند:
+
+</div>
 
 ```bash
 sudo su -
 passwd
 ```
 
+<div dir="rtl">
+
 انجام آپگرید:
+
+</div>
 
 ```bash
 sudo su - # change user to root
@@ -55,6 +61,14 @@ reboot
 
 ```bash
 sudo echo "deb https://nginx.org/packages/ubuntu/ $(cat /etc/os-release  | grep UBUNTU_CODENAME | cut -d '=' -f2) nginx" > /etc/apt/sources.list.d/nginx.list
+
+apt-key adv --keyserver keyserver.ubuntu.com --recv-keys ABF5BD827BD9BF62
+
+apt update
+apt install nginx
+
+systemctl start nginx
+systemctl enable nginx
 ```
 
 <div dir="rtl">
